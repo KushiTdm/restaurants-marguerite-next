@@ -1,0 +1,32 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #FCFBF8;
+  color: #1A1714;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  scroll-padding-top: 86px;
+}
+
+@media (max-width: 767px) {
+  body {
+    scroll-padding-top: 60px;
+  }
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
