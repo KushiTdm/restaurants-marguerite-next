@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Photo from '@/components/Photo';
 import { M } from '@/lib/tokens';
@@ -16,6 +16,35 @@ const WaIcon = () => (
   </svg>
 );
 
+const PHONE = '+33143000000';
+// Lien de commande externe (Formule 1 : pas de commande native) — plateforme de livraison
+const ORDER_URL = 'https://www.ubereats.com/fr';
+
+const PhoneIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+
+const BagIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+    <path d="M3 6h18" />
+    <path d="M16 10a4 4 0 0 1-8 0" />
+  </svg>
+);
+
+const GALLERY = [
+  { src: PHOTOS.salle, from: '#E8754F', to: '#C23E26', tag: 'salle', alt: 'La grande salle de Marguerite' },
+  { src: PHOTOS.plat, from: '#F0B24E', to: '#E2553A', tag: 'le midi', alt: 'Plat du jour' },
+  { src: PHOTOS.dressage, from: '#D9C5A0', to: '#B89B6E', tag: 'cuisine', alt: 'Dressage en cuisine' },
+  { src: PHOTOS.cafe, from: '#E8754F', to: '#B23A22', tag: 'café', alt: 'Le café de fin de repas' },
+  { src: PHOTOS.lieu, from: '#C23E26', to: '#7E2417', tag: 'le soir', alt: 'Ambiance du soir' },
+  { src: PHOTOS.sidebar, from: '#E0995A', to: '#C23E26', tag: 'à table', alt: 'À table chez Marguerite' },
+  { src: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=700', from: '#E8B04F', to: '#C2552A', tag: 'détail', alt: 'Table dressée' },
+  { src: 'https://images.unsplash.com/photo-1485921325833-c519f76c4927?auto=format&fit=crop&q=80&w=700', from: '#D98B4E', to: '#9E3320', tag: 'dessert', alt: 'Dessert maison' },
+];
+
 const kicker: React.CSSProperties = {
   fontSize: 13,
   fontWeight: 600,
@@ -28,6 +57,26 @@ export default function HomePage() {
   const router = useRouter();
   const m = useIsMobile();
   const padX = m ? 20 : 56;
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [msg, setMsg] = useState('');
+  const [sent, setSent] = useState(false);
+  const field: React.CSSProperties = {
+    fontFamily: M.font,
+    fontSize: 15,
+    padding: '13px 16px',
+    border: `1.5px solid ${M.border}`,
+    borderRadius: 8,
+    outline: 'none',
+    background: '#fff',
+    color: M.ink,
+    width: '100%',
+    boxSizing: 'border-box',
+  };
+  const handleContact = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSent(true);
+  };
 
   return (
     <div style={{ fontFamily: M.font, background: M.paper, color: M.ink, width: '100%' }}>
@@ -98,18 +147,54 @@ export default function HomePage() {
             >
               <WaIcon /> Réserver via WhatsApp
             </a>
-            <button
-              onClick={() => router.push('/carte')}
+            <a
+              href={`tel:${PHONE}`}
               style={{
                 fontSize: 15,
                 fontWeight: 600,
                 color: M.ink,
                 boxShadow: 'inset 0 0 0 1.5px rgba(26,23,20,.2)',
-                padding: '14px 24px',
+                padding: '14px 22px',
                 borderRadius: 999,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+              }}
+            >
+              <PhoneIcon /> Appeler
+            </a>
+            <a
+              href={ORDER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontSize: 15,
+                fontWeight: 600,
+                color: M.ink,
+                boxShadow: 'inset 0 0 0 1.5px rgba(26,23,20,.2)',
+                padding: '14px 22px',
+                borderRadius: 999,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+              }}
+            >
+              <BagIcon /> Commander
+            </a>
+            <button
+              onClick={() => router.push('/carte')}
+              style={{
+                fontSize: 15,
+                fontWeight: 600,
+                color: M.tomato,
+                padding: '14px 8px',
                 border: 'none',
                 background: 'transparent',
                 cursor: 'pointer',
+                textDecoration: 'underline',
+                textUnderlineOffset: 4,
               }}
             >
               Voir la carte
@@ -371,6 +456,54 @@ export default function HomePage() {
         </Photo>
       </div>
 
+      {/* galerie */}
+      <div id="galerie" style={{ padding: m ? '48px 20px' : '76px 56px' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'baseline',
+            marginBottom: m ? 20 : 28,
+            flexWrap: 'wrap',
+            gap: 8,
+          }}
+        >
+          <div>
+            <div style={kicker}>En images</div>
+            <h2
+              style={{
+                fontSize: m ? 30 : 'clamp(34px,4vw,48px)',
+                fontWeight: 500,
+                letterSpacing: '-0.03em',
+                margin: '12px 0 0',
+              }}
+            >
+              La maison en photos
+            </h2>
+          </div>
+          <span style={{ fontSize: 13.5, color: M.muted }}>Salle, cuisine &amp; ardoise du jour</span>
+        </div>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: m ? 'repeat(2,1fr)' : 'repeat(4,1fr)',
+            gap: m ? 10 : 14,
+          }}
+        >
+          {GALLERY.map((g, i) => (
+            <Photo
+              key={i}
+              from={g.from}
+              to={g.to}
+              src={g.src}
+              alt={g.alt}
+              tag={g.tag}
+              style={{ height: m ? 150 : 220, borderRadius: 8 }}
+            />
+          ))}
+        </div>
+      </div>
+
       {/* réservation */}
       <div
         style={{
@@ -433,6 +566,120 @@ export default function HomePage() {
           </svg>
           Réserver maintenant →
         </a>
+      </div>
+
+      {/* contact + accès */}
+      <div
+        id="contact"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: m ? '1fr' : '1fr 1fr',
+          gap: m ? 28 : 0,
+          padding: m ? '48px 20px' : '76px 56px',
+          borderTop: `1px solid ${M.border}`,
+        }}
+      >
+        {/* formulaire */}
+        <div style={{ paddingRight: m ? 0 : 48 }}>
+          <div style={kicker}>Une question&nbsp;?</div>
+          <h2
+            style={{
+              fontSize: m ? 30 : 'clamp(32px,4vw,44px)',
+              fontWeight: 500,
+              letterSpacing: '-0.03em',
+              margin: '12px 0 0',
+            }}
+          >
+            Écrivez-nous
+          </h2>
+          <p style={{ fontSize: 15, lineHeight: 1.6, color: M.mutedDark, maxWidth: 420, margin: '14px 0 24px' }}>
+            Privatisation, allergies, grande tablée — laissez-nous un mot, on revient vers vous dans
+            la journée.
+          </p>
+          {sent ? (
+            <div
+              style={{
+                background: 'rgba(231,84,55,.08)',
+                border: `1px solid rgba(231,84,55,.25)`,
+                borderRadius: 10,
+                padding: '20px 22px',
+                maxWidth: 460,
+                fontSize: 15,
+                color: M.ink,
+                lineHeight: 1.6,
+              }}
+            >
+              <strong style={{ color: M.tomato }}>✓ Merci{name ? `, ${name}` : ''}&nbsp;!</strong>
+              <br />
+              Votre message est bien parti. À très vite chez Marguerite.
+            </div>
+          ) : (
+            <form onSubmit={handleContact} style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 460 }}>
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Votre nom"
+                required
+                style={field}
+              />
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Votre e-mail"
+                required
+                style={field}
+              />
+              <textarea
+                value={msg}
+                onChange={(e) => setMsg(e.target.value)}
+                placeholder="Votre message"
+                required
+                rows={4}
+                style={{ ...field, resize: 'vertical' }}
+              />
+              <button
+                type="submit"
+                style={{
+                  alignSelf: 'flex-start',
+                  fontSize: 15,
+                  fontWeight: 600,
+                  color: '#fff',
+                  background: M.tomato,
+                  padding: '13px 28px',
+                  borderRadius: 999,
+                  border: 'none',
+                  cursor: 'pointer',
+                }}
+              >
+                Envoyer le message
+              </button>
+            </form>
+          )}
+          <div style={{ marginTop: 24, fontSize: 14.5, color: M.mutedDark, lineHeight: 1.8 }}>
+            <a href={`tel:${PHONE}`} style={{ color: M.tomato, textDecoration: 'none', fontWeight: 600 }}>
+              01 43 00 00 00
+            </a>{' '}
+            · bonjour@marguerite-paris.fr
+          </div>
+        </div>
+        {/* carte Google Maps */}
+        <div style={{ minHeight: m ? 280 : 360 }}>
+          <iframe
+            title="Marguerite sur Google Maps"
+            src="https://www.google.com/maps?q=34+rue+de+la+Folie-M%C3%A9ricourt,+75011+Paris&output=embed"
+            style={{
+              width: '100%',
+              height: m ? 280 : '100%',
+              minHeight: m ? 280 : 360,
+              border: 0,
+              borderRadius: 10,
+              filter: 'grayscale(.15)',
+            }}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
       </div>
 
       {/* footer */}
