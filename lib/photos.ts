@@ -16,3 +16,29 @@ export const PHOTOS = {
   // assiette à table, intimité (sidebar réservation)
   sidebar: `${U}photo-1414235077428-338989a2e8c0${P}700`,
 } as const;
+
+// Vignettes générées (galerie, petits formats) — /public/img
+export const LOCAL = {
+  legumes: '/img/legumes.jpg',
+  espresso: '/img/espresso.jpg',
+  dressage: '/img/dressage.jpg',
+  marche: '/img/marche.jpg',
+  tarte: '/img/tarte.jpg',
+  tomates: '/img/tomates.jpg',
+  table: '/img/table.jpg',
+  pain: '/img/pain.jpg',
+  carafe: '/img/carafe.jpg',
+} as const;
+
+// Pictogrammes (trait fin, encre + accents tomate/safran) — /public/icons
+export const ICONS = {
+  marguerite: '/icons/marguerite.png',
+  ardoise: '/icons/ardoise.png',
+  marche: '/icons/marche.png',
+  cafe: '/icons/cafe.png',
+  verre: '/icons/verre.png',
+  saison: '/icons/saison.png',
+  huile: '/icons/huile.png',
+  adresse: '/icons/adresse.png',
+  couverts: '/icons/couverts.png',
+} as const;

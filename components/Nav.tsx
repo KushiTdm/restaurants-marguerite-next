@@ -95,29 +95,7 @@ export default function Nav() {
         href="/"
         style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}
       >
-        <svg width={m ? 24 : 26} height={m ? 24 : 26} viewBox="0 0 34 34" aria-hidden="true">
-          <g fill={M.tomato}>
-            <circle cx="17" cy="6" r="4" />
-            <circle cx="17" cy="28" r="4" />
-            <circle cx="6" cy="17" r="4" />
-            <circle cx="28" cy="17" r="4" />
-            <circle cx="9.2" cy="9.2" r="4" />
-            <circle cx="24.8" cy="9.2" r="4" />
-            <circle cx="9.2" cy="24.8" r="4" />
-            <circle cx="24.8" cy="24.8" r="4" />
-          </g>
-          <circle cx="17" cy="17" r="5" fill={M.saf} />
-        </svg>
-        <span
-          style={{
-            fontSize: m ? 19 : 21,
-            fontWeight: 600,
-            letterSpacing: '-0.03em',
-            color: M.ink,
-          }}
-        >
-          marguerite
-        </span>
+        <img src="/logo.png" alt="Marguerite" style={{ height: m ? 26 : 32, width: 'auto', display: 'block' }} />
       </Link>
 
       {!m && (

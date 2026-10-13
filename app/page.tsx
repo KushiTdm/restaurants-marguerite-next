@@ -4,7 +4,8 @@ import { useRouter } from 'next/navigation';
 import Photo from '@/components/Photo';
 import { M } from '@/lib/tokens';
 import { ARDOISE_DU_JOUR } from '@/lib/menu-data';
-import { PHOTOS } from '@/lib/photos';
+import { PHOTOS, LOCAL, ICONS } from '@/lib/photos';
+import Reveal from '@/components/Reveal';
 import { useIsMobile } from '@/lib/useIsMobile';
 
 const WA_URL =
@@ -36,13 +37,20 @@ const BagIcon = () => (
 
 const GALLERY = [
   { src: PHOTOS.salle, from: '#E8754F', to: '#C23E26', tag: 'salle', alt: 'La grande salle de Marguerite' },
-  { src: PHOTOS.plat, from: '#F0B24E', to: '#E2553A', tag: 'le midi', alt: 'Plat du jour' },
-  { src: PHOTOS.dressage, from: '#D9C5A0', to: '#B89B6E', tag: 'cuisine', alt: 'Dressage en cuisine' },
-  { src: PHOTOS.cafe, from: '#E8754F', to: '#B23A22', tag: 'café', alt: 'Le café de fin de repas' },
-  { src: PHOTOS.lieu, from: '#C23E26', to: '#7E2417', tag: 'le soir', alt: 'Ambiance du soir' },
-  { src: PHOTOS.sidebar, from: '#E0995A', to: '#C23E26', tag: 'à table', alt: 'À table chez Marguerite' },
-  { src: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=700', from: '#E8B04F', to: '#C2552A', tag: 'détail', alt: 'Table dressée' },
-  { src: 'https://images.unsplash.com/photo-1485921325833-c519f76c4927?auto=format&fit=crop&q=80&w=700', from: '#D98B4E', to: '#9E3320', tag: 'dessert', alt: 'Dessert maison' },
+  { src: LOCAL.legumes, from: '#F0B24E', to: '#E2553A', tag: 'le midi', alt: 'Assiette de légumes de saison' },
+  { src: LOCAL.dressage, from: '#D9C5A0', to: '#B89B6E', tag: 'cuisine', alt: 'Dressage en cuisine' },
+  { src: LOCAL.espresso, from: '#E8754F', to: '#B23A22', tag: 'café', alt: 'Espresso sur le comptoir en zinc' },
+  { src: LOCAL.marche, from: '#C23E26', to: '#7E2417', tag: 'marché', alt: 'Cagettes de produits du marché' },
+  { src: LOCAL.table, from: '#E0995A', to: '#C23E26', tag: 'à table', alt: 'Table dressée, nappe en lin' },
+  { src: LOCAL.tarte, from: '#E8B04F', to: '#C2552A', tag: 'dessert', alt: 'Tarte aux fruits maison' },
+  { src: LOCAL.tomates, from: '#D98B4E', to: '#9E3320', tag: 'saison', alt: 'Salade de tomates anciennes et basilic' },
+];
+
+const ENGAGEMENTS = [
+  { icon: ICONS.saison, title: '100 % de saison', text: 'La carte suit le marché : ce qui arrive le matin finit dans l’assiette le midi.' },
+  { icon: ICONS.marche, title: 'Producteurs d’Île-de-France', text: 'Maraîchers, boulanger du 11ᵉ, fromager affineur — on connaît leurs prénoms.' },
+  { icon: ICONS.ardoise, title: 'Allergènes indiqués', text: 'Chaque plat de l’ardoise est signalé. Dites-nous, on adapte sans histoires.' },
+  { icon: ICONS.cafe, title: 'Servi en 45 minutes', text: 'Formule du midi pensée pour que la pause reste une pause.' },
 ];
 
 const kicker: React.CSSProperties = {
@@ -399,6 +407,24 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* nos engagements */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: m ? '1fr 1fr' : 'repeat(4,1fr)',
+          gap: m ? 24 : 40,
+          padding: m ? '8px 20px 48px' : '8px 56px 76px',
+        }}
+      >
+        {ENGAGEMENTS.map((e, i) => (
+          <Reveal key={e.title} delay={i * 80}>
+            <img src={e.icon} alt="" width={44} height={44} loading="lazy" style={{ width: 44, height: 44 }} />
+            <div style={{ fontSize: 16.5, fontWeight: 600, letterSpacing: '-0.01em', marginTop: 14 }}>{e.title}</div>
+            <p style={{ fontSize: 14, lineHeight: 1.6, color: M.mutedDark, margin: '6px 0 0' }}>{e.text}</p>
+          </Reveal>
+        ))}
+      </div>
+
       {/* le lieu */}
       <div
         id="lieu"
@@ -491,15 +517,16 @@ export default function HomePage() {
           }}
         >
           {GALLERY.map((g, i) => (
-            <Photo
-              key={i}
-              from={g.from}
-              to={g.to}
-              src={g.src}
-              alt={g.alt}
-              tag={g.tag}
-              style={{ height: m ? 150 : 220, borderRadius: 8 }}
-            />
+            <Reveal key={i} delay={(i % 4) * 70}>
+              <Photo
+                from={g.from}
+                to={g.to}
+                src={g.src}
+                alt={g.alt}
+                tag={g.tag}
+                style={{ height: m ? 150 : 220, borderRadius: 8 }}
+              />
+            </Reveal>
           ))}
         </div>
       </div>
@@ -696,20 +723,7 @@ export default function HomePage() {
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <svg width="22" height="22" viewBox="0 0 34 34" aria-hidden="true">
-              <g fill={M.tomato}>
-                <circle cx="17" cy="6" r="4" />
-                <circle cx="17" cy="28" r="4" />
-                <circle cx="6" cy="17" r="4" />
-                <circle cx="28" cy="17" r="4" />
-                <circle cx="9.2" cy="9.2" r="4" />
-                <circle cx="24.8" cy="9.2" r="4" />
-                <circle cx="9.2" cy="24.8" r="4" />
-                <circle cx="24.8" cy="24.8" r="4" />
-              </g>
-              <circle cx="17" cy="17" r="5" fill={M.saf} />
-            </svg>
-            <span style={{ fontSize: 20, fontWeight: 600, letterSpacing: '-0.02em' }}>marguerite</span>
+            <img src="/logo.png" alt="Marguerite" style={{ height: 34, width: 'auto', display: 'block' }} />
           </div>
           <p style={{ fontSize: 14, color: M.muted, marginTop: 14, maxWidth: 280, lineHeight: 1.6 }}>
             Cantine de marché, midi et soir. À deux pas d&apos;Oberkampf.
@@ -776,16 +790,15 @@ export default function HomePage() {
         >
           <span>© 2026 marguerite — Tous droits réservés</span>
           <span>
-            Conçu &amp; développé par{' '}
+            Site créé par{' '}
             <a
-              href="https://neuraweb.tech"
+              href="https://neuraweb.fr"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: M.tomato, textDecoration: 'none', fontWeight: 600 }}
             >
-              NeuraWeb
+              NeuraWeb.fr
             </a>
-            {' '}— web, automatisation &amp; intégration IA
           </span>
         </div>
       </footer>

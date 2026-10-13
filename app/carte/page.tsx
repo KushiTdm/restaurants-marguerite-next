@@ -2,6 +2,8 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { M } from '@/lib/tokens';
+import Photo from '@/components/Photo';
+import Reveal from '@/components/Reveal';
 import { MENU, WINES, type DietTag, type MenuCat } from '@/lib/menu-data';
 import { useIsMobile } from '@/lib/useIsMobile';
 
@@ -42,6 +44,13 @@ const kicker: React.CSSProperties = {
   textTransform: 'uppercase',
   color: M.tomato,
 };
+
+const STRIP = [
+  { src: '/img/soupe.jpg', alt: 'Velouté de saison et pain', tag: 'entrée', from: '#F0B24E', to: '#E2553A' },
+  { src: '/img/poisson.jpg', alt: 'Poisson du jour, haricots verts', tag: 'plat', from: '#E8754F', to: '#B23A22' },
+  { src: '/img/gratin.jpg', alt: 'Gratin de légumes', tag: 'végétarien', from: '#D9C5A0', to: '#B89B6E' },
+  { src: '/img/mousse.jpg', alt: 'Mousse au chocolat maison', tag: 'dessert', from: '#C23E26', to: '#7E2417' },
+];
 
 export default function CartePage() {
   const router = useRouter();
@@ -109,6 +118,22 @@ export default function CartePage() {
           </p>
           <span style={{ ...kicker, color: M.muted }}>Mardi 2 juin</span>
         </div>
+      </div>
+
+      {/* en images */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: m ? 'repeat(2,1fr)' : 'repeat(4,1fr)',
+          gap: m ? 10 : 14,
+          padding: m ? '20px 20px 0' : '28px 56px 0',
+        }}
+      >
+        {STRIP.map((x, i) => (
+          <Reveal key={x.tag} delay={i * 70}>
+            <Photo from={x.from} to={x.to} src={x.src} alt={x.alt} tag={x.tag} style={{ height: m ? 120 : 170, borderRadius: 8 }} />
+          </Reveal>
+        ))}
       </div>
 
       {/* filter bar */}
